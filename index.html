@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Omm </title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+    body{
+      min-height:100vh;
+      background:linear-gradient(135deg,#ff758c,#ff7eb3);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      color:#fff;
+      text-align:center;
+    }
+    .page{display:none;max-width:600px;padding:30px}
+    .active{display:block}
+    h1{font-size:2.2rem;margin-bottom:20px}
+    p{font-size:1.1rem;margin-bottom:25px;line-height:1.6}
+    button{
+      padding:12px 25px;
+      font-size:1rem;
+      border:none;
+      border-radius:30px;
+      margin:10px;
+      cursor:pointer;
+      background:#fff;
+      color:#ff4f81;
+      font-weight:bold;
+    }
+    button:hover{transform:scale(1.05)}
+    video{width:100%;border-radius:15px;margin-top:20px}/* hearts */
+.heart{
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:red;
+  transform:rotate(45deg);
+  animation:float 6s infinite ease-in;
+}
+.heart:before,.heart:after{
+  content:'';
+  position:absolute;
+  width:20px;height:20px;
+  background:red;
+  border-radius:50%;
+}
+.heart:before{left:-10px}
+.heart:after{top:-10px}
+@keyframes float{
+  0%{bottom:-10%;opacity:0}
+  50%{opacity:1}
+  100%{bottom:110%;opacity:0}
+}
+
+  </style>
+</head>
+<body><audio id="bgm" src="bhala-paaye-tate-re.mp3" loop></audio>
+
+<!-- Page 1 --><div class="page active" id="page1">
+  <h1>Hey Omm </h1>
+  <p>
+    Tume mora jibana ra sabuthu sundara feeling <br>
+    Tume hasi dele mora pura duniya alaga lage.<br><br>
+    Aji mu tumaku gote chhota prashna puchhibaku chahuchi…
+  </p>
+  <h1>Will you be my Valentine? </h1>
+  <button onclick="yesValentine()">Yes</button>
+  <button onclick="noValentine()">No</button>
+</div><!-- Page 2: No --><div class="page" id="pageNo">
+  <h1>Try again </h1>
+  <p>Ei prashnara gote hi answer achhi </p>
+  <button onclick="yesValentine()">Yes</button>
+  <button onclick="yesValentine()">Yes</button>
+</div><!-- Page 3: Question 1 --><div class="page" id="q1">
+  <h1>Omm </h1>
+  <p>Do you want to be mine forever? </p>
+  <button onclick="nextQ2()">Yes</button>
+</div><!-- Page 4: Question 2 --><div class="page" id="q2">
+  <h1>Last question </h1>
+  <p>Can you be my husband for every life I born into? </p>
+  <button onclick="showVideo()">Yes Forever</button>
+</div><!-- Page 5: Video --><div class="page" id="pageVideo">
+  <h1>I knew it! </h1>
+  <p>Ei video tumara pain… mora dil ra katha </p>
+  <video controls>
+    <source src="your-video.mp4" type="video/mp4" />
+  </video>
+  <button onclick="finalPage()">Next </button>
+</div><!-- Page 6: Final Message --><div class="page" id="q1">
+  <h1>Omm </h1>
+  <p>Do you want to be mine forever? </p>
+  <button onclick="nextQ2()">Yes</button>
+</div><!-- Page 5: Question 2 --><div class="page" id="q2">
+  <h1>Last question </h1>
+  <p>Can you be my husband for every life I born into? </p>
+  <button onclick="finalPage()">Yes Forever</button>
+</div><!-- Page 6: Final Message --><div class="page" id="final">
+  <h1>My Forever, Omm </h1>
+  <p>
+Mu jani ni bhala paiba kana,<br>
+kintu jebe mu tumaku dekhe,<br>
+mora hrudaya nijara bhasa ku bhuli jai.<br><br>
+
+Mu perfect nuhen,<br>
+kintu mora bhala paiba ta satya.<br><br>
+
+Ei janma re mu tumara haata dharibaku chahen,<br>
+au pratyeka janma re bhi<br>
+sei haata ku chhadi debi nahi.<br><br>
+
+Jebe duniya thiba ki na thiba,<br>
+mora bhala paiba tumapain sadabele thiba.<br><br>
+
+<b>Mu tumaku bhala paaye…<br>
+aji, kali jeparjyanta marina jaichi. </b>
+  </p>
+</div><script>
+  const pages = document.querySelectorAll('.page');
+  const music = document.getElementById('bgm');
+
+  function show(id){
+    pages.forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function yesValentine(){
+    music.play();
+    show('q1');
+  }
+  function noValentine(){ show('pageNo'); }
+  
+  function nextQ2(){ show('q2'); }
+  function showVideo(){ show('pageVideo'); }
+  function finalPage(){ show('final'); }
+
+  // hearts
+  setInterval(()=>{
+    const h=document.createElement('div');
+    h.className='heart';
+    h.style.left=Math.random()*100+'%';
+    h.style.animationDuration=4+Math.random()*4+'s';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+  },400);
+</script></body>
+</html>
